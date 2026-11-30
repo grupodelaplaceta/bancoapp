@@ -1,6 +1,10 @@
 # Changelog
 Formato Keep a Changelog; versionado semantico.
 
+## [Sin publicar]
+### Textos legales
+- Redactados según el servicio real: Pz virtual sin valor económico, edad mínima 16, contacto junta@laplaceta.org. Pendientes: datos registrales del titular y revisión jurídica.
+
 ## [3.2.0] - 2026-11-30
 ### Android
 - Version de la app: 26.27.1 (codigo 262701), paquete `org.laplaceta.banco`. Sustituye a la app nativa 26.9.1: desaparecen notificaciones push, widget, acceso con huella propio y el NFC Placezum anterior.
