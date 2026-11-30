@@ -1,0 +1,51 @@
+# Changelog
+Formato Keep a Changelog; versionado semantico.
+
+## [3.2.0] - 2026-11-30
+### Android
+- Version de la app: 26.27.1 (codigo 26).
+- targetSdk 36, versionado en `android/version.properties`, firma y AAB para Google Play, aviso de actualizacion, iconos adaptativos, borde a borde, gesto de atras y selector de archivos.
+### Diseno
+- Interfaz totalmente plana: eliminados todos los degradados.
+### Seguridad
+- Corregida una escalada de privilegios: llamar a una cuenta «Ayuntamiento» daba las operaciones de la entidad firmadas con la clave del servidor.
+- Empresas sin acceso a nóminas y planes globales ni a resolver solicitudes; NFC limitado a las tarjetas propias; el JSON de campos adicionales ya no salta la validación.
+- Verificación del DIP manual activada por defecto; PlacetaID exige identificador estable.
+- CSP con nonce, COOP/CORP, `no-store` en la API, rechazo de peticiones desde otros subdominios y límite de intentos de acceso.
+- Next.js 15.5.29 y React 19.2.9. Eliminadas las rutas rotas `/api/gateway/*` y `/api/auth/renew`.
+- Android: el bloqueo de la app ahora se activa.
+### Anadido
+- Operaciones alineadas con la especificación de la API v1; Placeta Joven, avisos a clientes, Justicia, PostBecas, selector de cuenta y ventana de pago.
+- Fuentes incluidas en el proyecto, logo en toda la app, nuevos textos legales y guías de ayuda, bloque de servicios en la portada.
+### Corregido
+- Los diseños de tarjeta se ven y se aplican. Importes como «1.000» se leen como mil. Pago y reclamación de deudas con los campos de la API. La subida de logo usa PNG, JPG o WebP (ya no SVG).
+
+### Anadido
+- **Deudas y reclamaciones** (API `/me/deudas`, `/me/deudas/{id}/pagar`, `/me/deudas/{id}/disputa`, `/me/disputas`): pago total o parcial con `Idempotency-Key` de 8 a 80 caracteres y reclamación de deudas pagadas dentro de los 60 días. Permiso de sesión nuevo `me:disputas`.
+- **Saldo RBU** de la tarjeta prepago (`/me/rbu/saldo`) y **exportar mis datos** (`/me/exportar`, Seguridad → Mis datos).
+- **Contratos y autorizaciones** firmados (leer hasta el final, aceptar, escribir el nombre) en: altas de productos, órdenes de pago programadas, compra de diseños, alta NFC, reclamaciones, descarga de datos y todas las altas de gestión de empresas, claves/avisos, subvenciones y organigrama/presupuestos (`lib/contract.js`, `app/components/Consent.js`). Copia en Documentos → Contratos y autorizaciones.
+- 20 operaciones de entidad que faltaban respecto a la documentación de la API: cuentas, datos y CIP de empresa, complementos de actividad, conceptos y recibos de nómina, convocatorias de empresa (abrir, conceder, cerrar, reautorizar) y subvenciones (crear, informe, revertir).
+- Detección de la app móvil (`lib/appenv.js`, ver `docs/APP_MOVIL.md`).
+### Cambiado
+- **Productos bancarios en una sola lista**: cuentas, tarjetas, préstamos y otros productos se contratan desde la misma lista (con filtros) y se ven juntos en la nueva vista «Productos» (antes «Solicitar»), con las tarjetas dentro de cada cuenta.
+- **NFC solo en la app móvil**: el navegador ya no muestra cobro NFC, alta NFC, lectura NFC ni sus guías de ayuda; la APK puede aportar un puente nativo `window.PlacetaApp.readNfc()`.
+- Responsive: barra lateral compacta en tablet, hojas inferiores en móvil, controles táctiles de 44 px, rejillas fluidas y respeto de las zonas seguras (capa final de `globals.css`).
+- Las solicitudes de producto incluyen el tipo (cuenta/tarjeta/producto) y la huella del contrato en `motivo`.
+- Centro de ayuda (app y `/ayuda`), vista Solicitar, textos legales modelo (`/legal/*`) y codigos de error `PZ-*`.
+- Cobrar con NFC para cuentas de empresa e institucionales.
+- Firma de operaciones con circulo animado y sonidos; estados de pago animados.
+- Portada de movil tipo app y portada de PC con acceso a Banca online.
+- Organigrama y presupuestos editables desde menus de accion.
+### Cambiado
+- Documentos (extractos, recibos, contratos y detalles) con el logo del Banco del Grupo de La Placeta, cabecera con fecha de emisión y aviso sobre los Placetas al pie; también al imprimir. Textos en `lib/docs.js`.
+- Portada de móvil: botón de entrar dentro de la tarjeta principal y fijo abajo, con carrusel de promociones y lista de noticias (textos de ejemplo editables en `lib/news.js`).
+- Las tarjetas se contratan como productos del catálogo (Tarjetas → «Contratar una tarjeta» o Solicitar): tarjeta → cuenta → contrato → solicitud.
+- Móvil: cabecera en dos filas con la cuenta a todo el ancho, aviso de instalación solo en Inicio, cabecera no fija y botones a ancho completo.
+- `/api/ops` responde 200 `{none:true}` cuando la cuenta no tiene gestión (antes 403 en consola).
+- Solo modo claro (se elimina el tema oscuro y su botón); interruptor de sonidos en el menú.
+- En móvil la app no muestra pie de página (en PC se mantiene).
+- Alta de NFC de tarjetas desde Tarjetas (cuentas de empresa e institucionales).
+- Paleta plana, botones tipo pastilla y tipografias modernas.
+### Seguridad
+- Cerrar sesion solo por POST y con comprobacion de origen.
+- Aviso en servidor si `SESSION_SECRET` tiene menos de 32 caracteres.
