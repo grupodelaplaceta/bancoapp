@@ -157,7 +157,7 @@ Nivel DEVAI: **2** (asumido; confirmar) · Manual 2.0 · Estado: activo. Normas 
 
 - **Ayuda** (`#/ayuda` en la app y `/ayuda` público): guías paso a paso (contratar cuenta, préstamo, bono RBU, subvención, diseños, NFC, firma, códigos de error…). El contenido está en `lib/help.js`; en móvil sale en «Más → Ayuda».
 - **Solicitar** (`#/solicitar`): un único sitio con los flujos de alta, cada uno con su guía.
-- **Textos legales** (`/legal/<slug>`): términos, privacidad, aviso legal, condiciones de cuentas y tarjetas, cookies. Fecha de actualización en `NOTE` (`lib/help.js`). Pendiente: razón social, NIF, domicilio y registro del titular en «Aviso legal», y revisión jurídica.
+- **Textos legales** (`/legal/<slug>`): términos, privacidad, aviso legal, condiciones de cuentas y tarjetas, cookies. Fecha de actualización en `NOTE` (`lib/help.js`). Pendiente: domicilio completo y número de registro del titular en «Aviso legal», y revisión jurídica.
 - **Códigos de error** `PZ-…` (`lib/errors.js`): se muestran en cada error y en los pagos rechazados; la tabla está en Ayuda → «Códigos de error».
 - **Cobrar con NFC** (cuentas de empresa e institucionales): importe → acercar tarjeta → firmar con el círculo → `cargo_crear` (+ `cargo_liquidar` opcional). Usa Web NFC (solo Chrome para Android con HTTPS); si no hay lector se escribe la referencia a mano. Un navegador **no puede leer ni emular una tarjeta EMV**: lee la etiqueta NDEF/serie de una tarjeta que lleve su referencia (formato inferido: texto, `ref:XXX` o URL). Confírmalo con tu entidad.
 - Portada: en PC es una web con acceso a «Banca online»; en móvil (≤900 px) es una pantalla tipo app con promociones, noticias y botón de entrar. Los textos de promos y noticias son de ejemplo: edítalos en `lib/news.js`.

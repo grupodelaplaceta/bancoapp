@@ -3,7 +3,7 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [Sin publicar]
 ### Textos legales
-- Redactados según el servicio real: Pz virtual sin valor económico, edad mínima 16, contacto junta@laplaceta.org. Pendientes: datos registrales del titular y revisión jurídica.
+- Redactados según el servicio real: Pz virtual sin valor económico, edad mínima 16, contacto junta@laplaceta.org. Pendientes: domicilio completo, número de registro y revisión jurídica.
 
 ## [3.2.0] - 2026-11-30
 ### Android
