@@ -13,7 +13,7 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'es.laplaceta.banco'       // no se puede cambiar una vez publicada
+        applicationId 'org.laplaceta.banco'       // el de la app ya publicada en Google Play: no cambiar
         minSdk 24
         targetSdk 36
         versionCode version.getProperty('VERSION_CODE').toInteger()

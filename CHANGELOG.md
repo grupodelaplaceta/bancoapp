@@ -3,7 +3,7 @@ Formato Keep a Changelog; versionado semantico.
 
 ## [3.2.0] - 2026-11-30
 ### Android
-- Version de la app: 26.27.1 (codigo 26).
+- Version de la app: 26.27.1 (codigo 262701), paquete `org.laplaceta.banco`. Sustituye a la app nativa 26.9.1: desaparecen notificaciones push, widget, acceso con huella propio y el NFC Placezum anterior.
 - targetSdk 36, versionado en `android/version.properties`, firma y AAB para Google Play, aviso de actualizacion, iconos adaptativos, borde a borde, gesto de atras y selector de archivos.
 ### Diseno
 - Interfaz totalmente plana: eliminados todos los degradados.

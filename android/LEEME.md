@@ -1,7 +1,7 @@
 # App Android de Banco La Placeta
 
 Contenedor nativo (WebView) que abre tu web (`APP_URL`). Las claves del banco siguen **solo en el servidor**.
-`targetSdk 36`, `minSdk 24`, paquete `es.laplaceta.banco`.
+`targetSdk 36`, `minSdk 24`, paquete `org.laplaceta.banco`.
 
 ## Lo rápido: un solo comando
 En Linux o GitHub Codespaces: `bash android/sacar-bundle.sh` → `BancoLaPlaceta.aab`.
@@ -16,6 +16,9 @@ sh android/crear-clave.sh
 cp android/keystore.properties.example android/keystore.properties   # y rellena las contraseñas
 ```
 Guarda copia de `upload.jks` y las contraseñas fuera del repositorio. Si la app **ya se distribuye** firmada con otra clave, usa esa.
+
+**Clave de subida perdida:** crea una nueva, exporta `certificado.pem` (lo hace `sacar-bundle.sh`) y pide en Play Console,
+en el apartado de firma de la app, el cambio de la clave de subida. Google solo aceptará el bundle cuando lo apruebe.
 
 ## 3. Compilar para publicar
 - En local: `gradle -p android bundleRelease assembleRelease` → `.aab` (Google Play) y `.apk` (instalación directa).

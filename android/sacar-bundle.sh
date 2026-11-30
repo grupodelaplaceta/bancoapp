@@ -49,13 +49,15 @@ else
   if [ ! -f "$KS" ]; then
     echo
     echo "No hay clave en android/upload.jks."
-    echo "Si la app YA está en Google Play, pulsa Ctrl+C y copia aquí tu clave antigua con ese nombre."
+    echo "Si tienes la clave antigua de Google Play, pulsa Ctrl+C y cópiala aquí con ese nombre."
+    echo "Si la has perdido, sigue: al final tendrás certificado.pem para pedir el cambio en Play Console."
     read -r -s -p "Contraseña para la clave NUEVA (mínimo 6 caracteres): " P1; echo
     read -r -s -p "Repítela: " P2; echo
     [ "$P1" = "$P2" ] && [ "${#P1}" -ge 6 ] || { echo "No coinciden o es demasiado corta."; exit 1; }
     export ANDROID_KEYSTORE_PASSWORD="$P1"
     keytool -genkeypair -keystore "$KS" -alias "$ANDROID_KEY_ALIAS" -keyalg RSA -keysize 4096 -validity 10000 \
       -dname "CN=Banco La Placeta" -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEYSTORE_PASSWORD
+    keytool -exportcert -rfc -keystore "$KS" -alias "$ANDROID_KEY_ALIAS" -storepass:env ANDROID_KEYSTORE_PASSWORD -file ../certificado.pem
   else
     read -r -s -p "Contraseña de la clave: " ANDROID_KEYSTORE_PASSWORD; echo
     export ANDROID_KEYSTORE_PASSWORD
@@ -69,4 +71,5 @@ echo "==> Compilando (la primera vez tarda varios minutos)"
 cp app/build/outputs/bundle/release/app-release.aab ../BancoLaPlaceta.aab
 echo
 echo "LISTO: BancoLaPlaceta.aab (en la carpeta principal del proyecto)"
+[ -f ../certificado.pem ] && echo "Clave nueva: sube certificado.pem a Play Console para pedir el cambio de clave de subida."
 echo "Descarga también android/upload.jks, guárdalo junto a su contraseña y no lo subas al repositorio."
